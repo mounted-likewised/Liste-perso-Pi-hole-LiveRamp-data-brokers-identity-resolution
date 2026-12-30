@@ -4,8 +4,11 @@
 # EasyPrivacy, EasyList, Admiral, Prigent-Ads/Malware, Frogeye,
 # phishing.army, WindowsSpyBlocker, Spam404
 #
-# Format : hosts (compatible adlist Pi-hole)
+# Format : mixte (compatible adlist Pi-hole v6)
+#   0.0.0.0 domaine = bloque cette adresse exacte seulement
+#   ||domaine^      = bloque le domaine et tous ses sous-domaines
 # Généré : 2026-08-31 · Mis à jour : 2026-09-01 (ajout section Alphabet/Google)
+#          2026-12-29 (5 domaines au format ||domaine^, retrait de albert.io)
 #
 # Utilisation :
 #   1. Héberger ce fichier sur GitHub (raw.githubusercontent.com/...)
@@ -19,24 +22,23 @@
 0.0.0.0 pixel.liveramp.com
 0.0.0.0 atsod.launch.liveramp.com
 0.0.0.0 rlcdn.com
-0.0.0.0 rlcdn.net
+||rlcdn.net^
 0.0.0.0 idsync.rlcdn.com
 0.0.0.0 api.rlcdn.com
 
 # --- Résolution d'identité / DMP / courtiers de données (pairs de LiveRamp) ---
 0.0.0.0 neustar.biz
-0.0.0.0 conversantmedia.com
+||conversantmedia.com^
 0.0.0.0 audigent.com
 0.0.0.0 id5.io
-0.0.0.0 veraset.com
+||veraset.com^
 0.0.0.0 adform.com
 
 # --- Acteurs adtech plus petits / niches ---
 0.0.0.0 kubient.com
-0.0.0.0 albert.io
 
 # --- Legacy / priorité faible (marque quasi abandonnée, gardé pour complétude) ---
-0.0.0.0 oath.com
+||oath.com^
 
 # --- Alphabet/Google — ad-tech confirmé absent de hagezi/pro + DMP-Data-Broker ---
 # Vérifié le 2026-09-01. Domaines ciblés uniquement (pub/analytics), aucun ne
@@ -44,10 +46,12 @@
 0.0.0.0 adservice.google.com
 0.0.0.0 admanager.google.com
 0.0.0.0 feedburner.com
-0.0.0.0 doubleclickusercontent.com
+||doubleclickusercontent.com^
 0.0.0.0 firebase.com
 
 # --- Volontairement exclu ---
+# albert.io : site d'exercices scolaires, pas de l'ad-tech (retiré le 2026-12-29).
+#
 # foursquare.com : bloque aussi l'app grand public Foursquare/Swarm.
 # Si tu veux couper leur volet data-broker sans toucher l'app,
 # identifie d'abord leurs sous-domaines de tracking spécifiques
